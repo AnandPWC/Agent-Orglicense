@@ -45,18 +45,17 @@ permission no site user should ever hold. The service reads it in system mode be
 explicit custom-permission check and returns only an allowlisted summary, which is what
 makes it safe to expose to a guest.
 
-Diagrams: [`docs/diagrams/`](docs/diagrams).
-
 ## Repository layout
 
 | Path | What it is |
 |------|-----------|
 | `force-app/` | Deployable Salesforce metadata. This is the whole agent |
 | `manifest/package.xml` | Generated from `force-app`, API 67.0 |
-| `react/src/` | Front-end **excerpts** — see the caveat below |
-| `docs/` | Two runbooks and the architecture diagrams |
-| `scripts/` | Playwright and Node verification scripts |
 | `archive/` | The superseded employee-agent predecessor. Not deployed |
+
+This repository holds the Salesforce side only. The React front end that renders the
+assistant and the licence page, the runbooks describing how to stand the whole thing up,
+and the Playwright verification scripts all live in the parent `Salesforce` workspace.
 
 ### Metadata included
 
@@ -71,19 +70,6 @@ Diagrams: [`docs/diagrams/`](docs/diagrams).
 | `EmbeddedServiceConfig` | `Org_License_Chat_Web` |
 | `Queue` / `QueueRoutingConfig` | `Org_License_Chat_Fallback`, `Org_License_Chat_Routing` — Omni-Channel fallback |
 | `CorsWhitelistOrigin` | The Experience Cloud site origin |
-
-### The React caveat
-
-`react/src/` holds four files lifted out of the `externalReact` UIBundle. They are **not
-deployable on their own** — a UIBundle needs its full project (`package.json`, build
-config, router, shared UI components), which lives in the parent workspace. They are here
-so the agent's front end is readable alongside its backend. Deploy them from the parent
-workspace, not from this repo.
-
-- `features/agentforce/useEmbeddedMessaging.ts` — MIAW lifecycle hook
-- `features/agentforce/components/agentforce-assistant.tsx` — the assistant panel
-- `api/license/licenseService.ts` — Apex REST client
-- `pages/Licenses.tsx` — the licence table page
 
 ## Prerequisites
 
@@ -110,26 +96,8 @@ reference them, and the agent must exist before the messaging channel that names
 
 **The Embedded Service Deployment cannot be created by the Metadata API.** For a Web
 deployment it has to be created and published through the Connect API or Setup UI. The
-`EmbeddedServiceConfig` here updates an existing deployment; it will not create one.
-[`docs/Agentforce-Agent-in-External-React-App.md`](docs/Agentforce-Agent-in-External-React-App.md)
-has the exact calls.
-
-## Verifying
-
-```bash
-node scripts/check-guest-agent.mjs     # widget loads for an anonymous visitor
-node scripts/ask-guest-agent.mjs       # agent answers a licence question end to end
-node scripts/check-license-page.mjs    # suggestion opens /licenses and the table renders
-```
-
-Playwright is required: `npx playwright install chromium`.
-
-## Documentation
-
-- [Agentforce Agent in an External React App](docs/Agentforce-Agent-in-External-React-App.md) —
-  the full generic runbook for standing this up from scratch
-- [Agentforce Suggestion Opens a Data Page](docs/Agentforce-Suggestion-Opens-a-Data-Page.md) —
-  the pattern behind the `/licenses` navigation
+`EmbeddedServiceConfig` here updates an existing deployment; it will not create one. The
+runbook in the parent workspace has the exact Connect API calls.
 
 ## `archive/`
 
