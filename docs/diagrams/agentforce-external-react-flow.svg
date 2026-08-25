@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1290" viewBox="0 0 1680 1290" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fd5108"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c8c8c"/>
+    </marker>
+    <style>
+      .lane      { fill:#f5f7f8; stroke:#e4e7ea; stroke-width:1; }
+      .laneLabel { font-size:12px; font-weight:700; letter-spacing:1.7px; fill:#000; }
+      .laneNote  { font-size:12px; letter-spacing:0.6px; fill:#5c5c5c; }
+      .card      { fill:#ffffff; stroke:#dfe3e6; stroke-width:1.5; }
+      .cardHot   { fill:#fff5ed; stroke:#fd5108; stroke-width:2; }
+      .cardMute  { fill:#f5f7f8; stroke:#cbd1d6; stroke-width:1.5; stroke-dasharray:5 4; }
+      .t         { font-size:17px; font-weight:700; fill:#000; }
+      .s         { font-size:13.5px; fill:#5c5c5c; }
+      .m         { font-size:13px; fill:#5c5c5c; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; }
+      .mHot      { font-size:13px; fill:#c23c00; font-weight:700; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; }
+      .flow      { stroke:#fd5108; stroke-width:2.5; fill:none; }
+      .flowMute  { stroke:#8c8c8c; stroke-width:2; fill:none; stroke-dasharray:6 5; }
+      .badgeTxt  { font-size:13px; font-weight:700; fill:#ffffff; text-anchor:middle; }
+      .panelHead { font-size:12px; font-weight:700; letter-spacing:1.7px; fill:#000; }
+      .pi        { font-size:13.5px; fill:#000; }
+      .ps        { font-size:12.5px; fill:#5c5c5c; }
+    </style>
+  </defs>
+
+  <rect width="1680" height="1290" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="48" y="26" width="56" height="6" rx="3" fill="#fd5108"/>
+  <text x="48" y="74" font-family="Georgia,'Times New Roman',serif" font-size="36" font-weight="700" fill="#000">Agentforce Agent in an External React App</text>
+  <text x="48" y="104" font-size="16.5" fill="#5c5c5c">Complete flow &#8212; Messaging for In-App and Web (MIAW) + an Agentforce Service Agent, reachable by guests with no Salesforce login</text>
+
+  <!-- LANE A: BROWSER -->
+  <rect class="lane" x="48" y="140" width="1092" height="250" rx="16"/>
+  <text class="laneLabel" x="72" y="172">BROWSER</text>
+  <text class="laneNote"  x="188" y="172">&#183; the visitor's device, no Salesforce session</text>
+
+  <!-- A1 Guest visitor -->
+  <rect class="card" x="72" y="192" width="260" height="170" rx="12"/>
+  <circle cx="112" cy="232" r="16" fill="#fd5108"/>
+  <circle cx="112" cy="227" r="5.2" fill="#ffffff"/>
+  <path d="M 103 240 a 9 9 0 0 1 18 0 z" fill="#ffffff"/>
+  <text class="t" x="140" y="238">Guest visitor</text>
+  <text class="s" x="96" y="272">No licence.</text>
+  <text class="s" x="96" y="294">No profile.</text>
+  <text class="s" x="96" y="316">No permissions.</text>
+  <text class="s" x="96" y="342" fill="#c23c00">Never authenticates.</text>
+
+  <!-- A2 React app -->
+  <rect class="card" x="372" y="192" width="744" height="170" rx="12"/>
+  <text class="t" x="396" y="228">React app</text>
+  <text class="s" x="396" y="250">Salesforce UIBundle (target: Experience), or any external host</text>
+  <line x1="396" y1="266" x2="1092" y2="266" stroke="#eeeff1" stroke-width="1.5"/>
+  <circle cx="402" cy="288" r="3" fill="#fd5108"/>
+  <text class="m" x="416" y="292">AppLayout &#8594; AgentPanel</text>
+  <circle cx="402" cy="316" r="3" fill="#fd5108"/>
+  <text class="m" x="416" y="320">useEmbeddedMessaging(ref)</text>
+  <text class="s" x="640" y="320">loads and inits the client once per page</text>
+  <circle cx="402" cy="344" r="3" fill="#fd5108"/>
+  <text class="m" x="416" y="348">&lt;div ref&gt;</text>
+  <text class="s" x="500" y="348">Salesforce owns this DOM, and it needs an explicit height</text>
+
+  <!-- LANE B: SALESFORCE EDGE -->
+  <rect class="lane" x="48" y="414" width="1092" height="182" rx="16"/>
+  <text class="laneLabel" x="72" y="446">SALESFORCE EDGE</text>
+  <text class="laneNote"  x="230" y="446">&#183; public, no login required</text>
+
+  <!-- B1 ESW site -->
+  <rect class="card" x="372" y="466" width="316" height="104" rx="12"/>
+  <text class="t" x="396" y="500">ESW site</text>
+  <text class="s" x="396" y="522">Created by the deployment</text>
+  <text class="m" x="396" y="546">/assets/js/bootstrap.min.js</text>
+
+  <!-- B2 Messaging runtime -->
+  <rect class="card" x="756" y="466" width="360" height="104" rx="12"/>
+  <text class="t" x="780" y="500">Messaging runtime</text>
+  <text class="m" x="780" y="524">*.my.salesforce-scrt.com</text>
+  <text class="s" x="780" y="548">REST + server-sent events. Separate origin, so needs CSP.</text>
+
+  <!-- LANE C: SALESFORCE CORE -->
+  <rect class="lane" x="48" y="620" width="1092" height="568" rx="16"/>
+  <text class="laneLabel" x="72" y="652">SALESFORCE CORE</text>
+  <text class="laneNote"  x="230" y="652">&#183; everything below runs as the agent user, never as the visitor</text>
+
+  <!-- C1 Deployment -->
+  <rect class="card" x="72" y="676" width="1044" height="76" rx="12"/>
+  <text class="t" x="96" y="710">Embedded Service Deployment</text>
+  <text class="m" x="96" y="736">clientVersion: WebV2</text>
+  <text class="s" x="300" y="736">Enhanced Chat v2, the only version that supports inline mode. Created via Connect API, not Metadata API.</text>
+
+  <!-- C2 Messaging channel: the access-control point -->
+  <rect class="cardHot" x="72" y="776" width="700" height="76" rx="12"/>
+  <text class="t" x="96" y="810">Messaging Channel</text>
+  <text class="mHot" x="266" y="810">authMode: UnAuth</text>
+  <text class="s" x="96" y="836">The access-control point. This decides who may talk to the agent.</text>
+
+  <!-- Fallback queue -->
+  <rect class="cardMute" x="820" y="776" width="296" height="76" rx="12"/>
+  <text class="t" x="844" y="808" fill="#5c5c5c" font-size="15">Fallback queue</text>
+  <text class="s" x="844" y="832" font-size="12.5">Omni-Channel, only if the agent is down</text>
+
+  <!-- C3 Service agent -->
+  <rect class="cardHot" x="72" y="876" width="700" height="92" rx="12"/>
+  <text class="t" x="96" y="908">Agentforce Service Agent</text>
+  <text class="m" x="330" y="908">Type: ExternalCopilot</text>
+  <text class="mHot" x="96" y="934">runs as default_agent_user</text>
+  <text class="s" x="330" y="934">needs AgentforceServiceAgentUserPsl</text>
+  <text class="s" x="96" y="956">Agent Script: router &#8594; subagents (off-topic, ambiguous, answer)</text>
+
+  <!-- C4 Apex -->
+  <rect class="card" x="72" y="992" width="700" height="92" rx="12"/>
+  <text class="t" x="96" y="1024">Apex action</text>
+  <text class="m" x="212" y="1024">@InvocableMethod</text>
+  <circle cx="102" cy="1046" r="3" fill="#fd5108"/>
+  <text class="m" x="116" y="1050">FeatureManagement.checkPermission()</text>
+  <circle cx="102" cy="1072" r="3" fill="#fd5108"/>
+  <text class="m" x="116" y="1076">SOQL ... WITH SYSTEM_MODE</text>
+  <text class="s" x="330" y="1076">returns a narrow, allowlisted string to ground the answer</text>
+
+  <!-- C5 Data -->
+  <rect class="card" x="72" y="1108" width="700" height="64" rx="12"/>
+  <text class="t" x="96" y="1136">Salesforce data</text>
+  <text class="s" x="96" y="1158">Assume anything the action can read may reach an anonymous visitor</text>
+
+  <!-- Flow arrows and step badges -->
+  <line class="flow" x1="332" y1="277" x2="366" y2="277" marker-end="url(#arrow)"/>
+  <circle cx="349" cy="277" r="13" fill="#fd5108"/><text class="badgeTxt" x="349" y="282">1</text>
+
+  <line class="flow" x1="470" y1="362" x2="470" y2="460" marker-end="url(#arrow)"/>
+  <circle cx="470" cy="411" r="13" fill="#fd5108"/><text class="badgeTxt" x="470" y="416">2</text>
+
+  <line class="flow" x1="620" y1="466" x2="620" y2="368" marker-end="url(#arrow)"/>
+  <circle cx="620" cy="411" r="13" fill="#fd5108"/><text class="badgeTxt" x="620" y="416">3</text>
+
+  <line class="flow" x1="936" y1="362" x2="936" y2="460" marker-end="url(#arrow)"/>
+  <circle cx="936" cy="411" r="13" fill="#fd5108"/><text class="badgeTxt" x="936" y="416">4</text>
+
+  <line class="flow" x1="936" y1="570" x2="936" y2="670" marker-end="url(#arrow)"/>
+  <circle cx="936" cy="623" r="13" fill="#fd5108"/><text class="badgeTxt" x="936" y="628">5</text>
+
+  <line class="flow" x1="422" y1="752" x2="422" y2="770" marker-end="url(#arrow)"/>
+  <circle cx="422" cy="764" r="13" fill="#fd5108"/><text class="badgeTxt" x="422" y="769">6</text>
+
+  <line class="flow" x1="422" y1="852" x2="422" y2="870" marker-end="url(#arrow)"/>
+  <circle cx="422" cy="864" r="13" fill="#fd5108"/><text class="badgeTxt" x="422" y="869">7</text>
+
+  <line class="flowMute" x1="772" y1="814" x2="814" y2="814" marker-end="url(#arrowGrey)"/>
+
+  <line class="flow" x1="422" y1="968" x2="422" y2="986" marker-end="url(#arrow)"/>
+  <circle cx="422" cy="978" r="13" fill="#fd5108"/><text class="badgeTxt" x="422" y="983">8</text>
+
+  <line class="flow" x1="422" y1="1084" x2="422" y2="1102" marker-end="url(#arrow)"/>
+  <circle cx="422" cy="1094" r="13" fill="#fd5108"/><text class="badgeTxt" x="422" y="1099">9</text>
+
+  <!-- SIDE PANEL 1: what happens at each step -->
+  <rect x="1176" y="140" width="456" height="404" rx="16" fill="#ffffff" stroke="#dfe3e6" stroke-width="1.5"/>
+  <text class="panelHead" x="1204" y="176">WHAT HAPPENS AT EACH STEP</text>
+  <line x1="1204" y1="192" x2="1604" y2="192" stroke="#eeeff1" stroke-width="1.5"/>
+
+  <circle cx="1213" cy="215" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="220">1</text>
+  <text class="pi" x="1236" y="220">Visitor opens the React app.</text>
+
+  <circle cx="1213" cy="257" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="262">2</text>
+  <text class="pi" x="1236" y="256">The hook requests the bootstrap</text>
+  <text class="pi" x="1236" y="274">script from the ESW site.</text>
+
+  <circle cx="1213" cy="307" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="312">3</text>
+  <text class="pi" x="1236" y="306">The client renders inline into the</text>
+  <text class="pi" x="1236" y="324">target div and fires ready.</text>
+
+  <circle cx="1213" cy="357" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="362">4</text>
+  <text class="pi" x="1236" y="362">It opens a session to the runtime.</text>
+
+  <circle cx="1213" cy="395" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="400">5</text>
+  <text class="pi" x="1236" y="400">The runtime resolves the deployment.</text>
+
+  <circle cx="1213" cy="433" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="438">6</text>
+  <text class="pi" x="1236" y="438">The deployment names its channel.</text>
+
+  <circle cx="1213" cy="471" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="476">7</text>
+  <text class="pi" x="1236" y="476">The channel routes to the agent.</text>
+
+  <circle cx="1213" cy="513" r="11" fill="#fd5108"/><text class="badgeTxt" x="1213" y="518">8</text>
+  <text class="pi" x="1236" y="512">The agent runs the Apex action,</text>
+  <text class="pi" x="1236" y="530">which checks permission, then reads data (9).</text>
+
+  <!-- SIDE PANEL 2: silent failure modes -->
+  <rect x="1176" y="568" width="456" height="358" rx="16" fill="#fff5ed" stroke="#ffcda8" stroke-width="1.5"/>
+  <text class="panelHead" x="1204" y="604">FIVE THINGS THAT SILENTLY BREAK IT</text>
+  <line x1="1204" y1="620" x2="1604" y2="620" stroke="#ffcda8" stroke-width="1.5"/>
+
+  <circle cx="1210" cy="643" r="3.5" fill="#fd5108"/>
+  <text class="pi" x="1226" y="648">Agent user missing the licence</text>
+  <text class="m"  x="1226" y="668">AgentforceServiceAgentUserPsl</text>
+  <text class="ps" x="1226" y="686">Publish fails with a bare 404 and empty body.</text>
+
+  <circle cx="1210" cy="712" r="3.5" fill="#fd5108"/>
+  <text class="pi" x="1226" y="717">Deployment is not WebV2</text>
+  <text class="ps" x="1226" y="735">Inline mode ignored, the widget floats instead.</text>
+
+  <circle cx="1210" cy="761" r="3.5" fill="#fd5108"/>
+  <text class="pi" x="1226" y="766">Target div has no height</text>
+  <text class="ps" x="1226" y="784">It renders, but is invisible at zero height.</text>
+
+  <circle cx="1210" cy="810" r="3.5" fill="#fd5108"/>
+  <text class="pi" x="1226" y="815">Any of the four env vars missing</text>
+  <text class="ps" x="1226" y="833">Config is null, so the widget hides by design.</text>
+
+  <circle cx="1210" cy="859" r="3.5" fill="#fd5108"/>
+  <text class="pi" x="1226" y="864">Channel inactive, or</text>
+  <text class="m"  x="1226" y="884">sessionHandlerAsa</text>
+  <text class="pi" x="1372" y="884">omitted</text>
+  <text class="ps" x="1226" y="902">Deploy rejects it: missing service agent.</text>
+
+  <!-- SIDE PANEL 3: legend -->
+  <rect x="1176" y="950" width="456" height="238" rx="16" fill="#ffffff" stroke="#dfe3e6" stroke-width="1.5"/>
+  <text class="panelHead" x="1204" y="986">LEGEND</text>
+  <line x1="1204" y1="1002" x2="1604" y2="1002" stroke="#eeeff1" stroke-width="1.5"/>
+
+  <rect x="1204" y="1018" width="34" height="22" rx="6" fill="#fff5ed" stroke="#fd5108" stroke-width="2"/>
+  <text class="pi" x="1252" y="1034">Identity or access-control point</text>
+
+  <rect x="1204" y="1054" width="34" height="22" rx="6" class="cardMute"/>
+  <text class="pi" x="1252" y="1070">Fallback path, rarely taken</text>
+
+  <line x1="1204" y1="1101" x2="1238" y2="1101" class="flow" marker-end="url(#arrow)"/>
+  <text class="pi" x="1252" y="1106">Request or routing hop</text>
+
+  <line x1="1204" y1="1137" x2="1240" y2="1137" stroke="#eeeff1" stroke-width="1.5"/>
+  <text class="ps" x="1204" y="1166">Verified against Salesforce API v67.0,</text>
+  <text class="ps" x="1204" y="1182">sf CLI 2.147 and React 19, August 2026</text>
+
+  <!-- Footer callout -->
+  <rect x="48" y="1212" width="1584" height="56" rx="12" fill="#000000"/>
+  <circle cx="86" cy="1240" r="11" fill="#fd5108"/>
+  <text x="86" y="1245" class="badgeTxt" font-size="14">!</text>
+  <text x="116" y="1246" font-size="16.5" fill="#ffffff">
+    <tspan font-weight="700">The one idea that explains the rest:</tspan>
+    <tspan dx="8">the agent runs as its own Salesforce user, not as the visitor, which is exactly why a guest with no licence, profile or permission can use it.</tspan>
+  </text>
+</svg>
